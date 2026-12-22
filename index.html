@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NOЎTAG beats</title>
+<meta name="description" content="Play a beat, pick a license, pay in a few taps. No account needed.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--v:#6534d6;--l:#8766F1;--g:#A6A0AA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0B0A0E;color:#EBEBEB;font:16px/1.4 "Rethink Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #B69CFF;outline-offset:2px}
+.w{max-width:560px;margin:auto;padding:0 16px 130px}
+header{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{position:relative;font-size:0}.logo img{height:31px;margin-top:-7px}
+h1{font-size:34px;line-height:1.05;margin:14px 0 4px}h2{font-size:23px;margin:0}
+.g{color:var(--g);font-size:15px}p{margin:0}
+.r{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #ffffff14}
+.th{width:72px;height:72px;border-radius:10px;background-size:cover;display:grid;place-items:center;flex:none}
+.th i{width:36px;height:36px;border-radius:50%;background:#0B0A0Ecc;display:grid;place-items:center}
+.th i:after{content:"";border-left:12px solid #fff;border-block:7.5px solid transparent;margin-left:3px}
+.on .th i{background:var(--l)}.on .th i:after{border:0;width:12px;height:13px;margin:0;border-inline:4px solid #fff}
+.m{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.m b{font-size:19px;line-height:1.2}.m span{color:var(--g);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy{background:var(--v);border-radius:12px;height:54px;min-width:92px;padding:0 13px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:19px;flex:none}
+.buy small{font-weight:500;font-size:13px}.buy.in{background:#1D0F29;box-shadow:inset 0 0 0 2px var(--l);font-size:16px}
+.buy:active,.pay button:active{transform:scale(.97)}
+#bar{position:fixed;inset:auto 0 0;background:#15121c;border-top:1px solid #ffffff1f;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:2}
+#bar>div{max-width:528px;margin:auto;display:flex;align-items:center;gap:12px}#bar .th{width:50px;height:50px}#bar .buy{height:52px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:94dvh;background:#0F0D14;color:inherit;border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000000b8}dialog[open]{animation:u .22s ease-out}@keyframes u{from{transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.s{padding:6px 16px 22px}.t{display:flex;justify-content:space-between;align-items:center;height:56px}.x{height:44px;padding:0 4px;color:var(--g)}
+.s .r{padding:10px 0;border:0}.s .r .th{width:54px;height:54px}
+.lic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.lic button{border:1px solid #ffffff2b;border-radius:12px;padding:10px 4px;text-align:center;font-size:14px;min-height:64px}.lic b{display:block;font-size:20px}.lic .on{background:#1D0F29;border-color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}
+.deal{display:block;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;background:#1D0F29;margin:12px 0 0;font-size:15px}
+.ck{display:flex;gap:12px;margin:16px 0 14px;font-size:14.5px;line-height:1.4;cursor:pointer;padding:4px 0}.ck input{appearance:none;width:28px;height:28px;border:2px solid var(--l);border-radius:8px;flex:none;margin:0;display:grid;place-items:center}
+.ck input:checked{background:var(--l)}.ck input:checked:after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck.bad{animation:s .3s;color:#fff}.ck.bad input{box-shadow:0 0 0 4px #8766F166}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ck a,.s a{color:#B69CFF}
+.pay{display:grid;gap:10px}.pay button{height:54px;border-radius:12px;text-align:center;font-weight:700;font-size:18px}
+.a{background:#fff;color:#000}.p{background:#FFC439;color:#003087}.c{background:#2c2e2f}.d{background:var(--v)}
+.sum{display:flex;justify-content:space-between;font-size:20px;font-weight:700;border-top:1px solid #ffffff1c;padding-top:12px;margin-top:12px}
+.n{font-size:13.5px;color:var(--g);margin-top:12px}.s h3{font-size:17px;margin:16px 0 3px}.s li{margin:4px 0}.s ul{padding-left:18px;margin:6px 0}
+[hidden]{display:none!important}
+.pay>div:empty{display:none}.pay>div{min-height:54px;border-radius:12px;overflow:hidden}
+apple-pay-button{--apple-pay-button-width:100%;--apple-pay-button-height:54px;--apple-pay-button-border-radius:12px;display:block}
+#gp button{width:100%!important;height:54px!important;border-radius:12px!important}
+.wait{opacity:.5;pointer-events:none}.msg{background:#33185E;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px}.fine{background:#1D0F29}
+.dl{display:flex;align-items:center;justify-content:center;height:54px;border-radius:12px;background:var(--v);color:#fff!important;text-decoration:none;font-weight:700;font-size:18px;margin-top:8px}
+.w8>:not(.wm){visibility:hidden;height:0;min-height:0;margin:0;padding:0;overflow:hidden}.wm{padding:22px 0 30px}.wm p{margin-top:6px}
+</style></head><body>
+<div class="w"><header><span class="logo"><img src="logo.svg" alt="NOЎTAG"></span><button class="x" id="how">Terms</button></header>
+<h1>Pick a beat</h1><p class="g">Buy 2, get a 3rd free. <span id="test" hidden>Test shop, no real payment.</span></p><div id="list" style="margin-top:16px"></div></div>
+<div id="bar" hidden><div></div></div>
+<dialog id="d" aria-label="Checkout"><div class="s"></div></dialog>
+<audio id="au" preload="none"></audio>
+<script src="config.js"></script><script src="shop.js"></script></body></html>

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "creatine",
+  "name": "CREATINE",
+  "type": "Don Toliver type",
+  "bpm": 133
+ },
+ {
+  "id": "stellar",
+  "name": "STELLAR",
+  "type": "Travis Scott type",
+  "bpm": 146
+ },
+ {
+  "id": "lust",
+  "name": "LUST",
+  "type": "UNTILJAPAN type",
+  "bpm": 133
+ },
+ {
+  "id": "triceps",
+  "name": "TRICEPS",
+  "type": "Lil Tecca type",
+  "bpm": 139
+ },
+ {
+  "id": "memnisburg",
+  "name": "MEMNISBURG",
+  "type": "Che type",
+  "bpm": 155
+ },
+ {
+  "id": "shakeshake",
+  "name": "SHAKE SHAKE",
+  "type": "Detroit type",
+  "bpm": 100
+ },
+ {
+  "id": "omus",
+  "name": "OMUS",
+  "type": "EEM TRIPLIN type",
+  "bpm": 138
+ }
+]
