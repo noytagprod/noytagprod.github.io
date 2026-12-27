@@ -2,7 +2,7 @@
 (async () => {
 const base = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
 const root = document.getElementById('nt-beat'); if (!root) return;
-const STORE = 'https://www.noytagprod.store/', IG = 'https://ig.me/m/noytag.prod', TG = 'https://t.me/Noytag_prod';
+const STORE = 'https://noytagprod.store/', IG = 'https://ig.me/m/noytag.prod', TG = 'https://t.me/Noytag_prod';
 const LIC = {
   mp3: ['MP3', 30, 'MP3 file. Release it on all platforms, no limit on streams.'],
   wav: ['WAV', 40, 'WAV file, best for uploading your song. No limit on streams.'],
