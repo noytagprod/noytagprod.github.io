@@ -74,7 +74,7 @@ if (beat) {
     const text = `yo, i want ${beat.n.length > 40 ? '"' + beat.n.slice(0, 60) + '"' : beat.n}${beat.b ? ' (' + beat.b + ' bpm)' : ''}, ${lic === 'ex' ? 'exclusive' : L[0] + ' lease'} $${L[1]}`;
     el.innerHTML = `<div class="lic" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${keys.map(k => `<button data-l="${k}" aria-pressed="${k === lic}" class="${k === lic ? 'on' : ''}">${LIC[k][0]}<b>$${LIC[k][1]}</b></button>`).join('')}</div>
 <p class="what">${beat.c === 'sample' ? 'Contains a sample that is not cleared. You clear it before release.' : L[2]}</p>` + (direct
-      ? `<a class="go" data-buy href="https://www.beatstars.com/beat/${beat.i}?s=site-beat" target="_blank" rel="noopener">Buy ${L[0]} · $${L[1]}</a><p class="n">Card or PayPal on BeatStars. Pick ${L[0]} there. Questions? <a href="${IG}" target="_blank" rel="noopener">Write to me</a></p>`
+      ? `<a class="go" data-buy href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}" target="_blank" rel="noopener">Buy ${L[0]} · $${L[1]}</a><p class="n">Card or PayPal on BeatStars. Pick ${L[0]} there. Questions? <a href="${IG}" target="_blank" rel="noopener">Write to me</a></p>`
       : asked ? `<div class="ask"><b>Send me this message</b><p class="g">I reply with a payment link, then you get the files.</p><p class="msg">${esc(text)}</p><button class="go" data-ig>Copy and open Instagram</button><button class="go two" data-tg>Copy and open Telegram</button></div>`
       : `<button class="go" data-ask>${lic === 'ex' ? 'Ask for the exclusive' : 'Get ' + L[0]} · $${L[1]}</button><p class="n">You message me, I send the payment link and the files.</p>`);
     el.onclick = e => {
