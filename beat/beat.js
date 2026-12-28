@@ -70,6 +70,13 @@ if (beat) {
   const buy = () => {
     const el = $('#nt-buy');
     if (beat.c === 'sold') { el.innerHTML = `<p style="margin-top:18px">Sold as an exclusive, this one has an owner now.</p><a class="go" href="${IG}" target="_blank" rel="noopener">Ask for a similar beat</a>`; return }
+    if (beat.u) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
+      el.innerHTML = `<a class="go" data-buy href="https://player.beatstars.com/?storeId=151097&load-shared-cart=CCGT${beat.u}PLAYERMR8191702151097">Buy MP3 lease · $30</a>
+<p class="n">Opens your cart with this beat in it. PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>
+<p class="n">Need WAV, stems${beat.c ? '' : ' or the exclusive'}? <a href="${IG}" target="_blank" rel="noopener">Write to me</a> · <a href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}">Cart is empty?</a></p>`;
+      el.onclick = e => { if (e.target.closest('[data-buy]')) ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'cart' }) };
+      return;
+    }
     const keys = Object.keys(LIC).filter(k => k !== 'ex' || !beat.c), L = LIC[lic], direct = beat.i && lic !== 'ex';
     const text = `yo, i want ${beat.n.length > 40 ? '"' + beat.n.slice(0, 60) + '"' : beat.n}${beat.b ? ' (' + beat.b + ' bpm)' : ''}, ${lic === 'ex' ? 'exclusive' : L[0] + ' lease'} $${L[1]}`;
     el.innerHTML = `<div class="lic" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${keys.map(k => `<button data-l="${k}" aria-pressed="${k === lic}" class="${k === lic ? 'on' : ''}">${LIC[k][0]}<b>$${LIC[k][1]}</b></button>`).join('')}</div>
