@@ -60,7 +60,7 @@ let lic = 'mp3', asked = false;
 root.innerHTML = `<div class="w"><header><a href="${STORE}" aria-label="NOЎTAG, store"><img src="${base}logo.svg" alt="NOЎTAG"></a><a href="${STORE}#beats">Store</a></header>
 ${beat ? `<section class="top"><button class="pic" aria-label="Play ${esc(beat.n)}"><img alt="" src="${thumb(beat, 'maxresdefault')}"><span class="play"></span></button>
 <div><h1 class="${show}">${esc(beat.n)}</h1><p class="g meta">${esc(meta(beat))}</p><div id="nt-buy"></div></div></section>` : key ? '<h1 class="long" style="padding-top:20px">This beat is not here any more</h1><p class="g meta">Find it by name or pick another one below.</p>' : ''}
-<section class="all"><h2>${beat ? 'More beats' : 'All beats'}</h2><input type="search" placeholder="Name, artist or BPM" aria-label="Search beats"><div class="list"></div><button class="more" hidden>Show more</button></section></div>`;
+<section class="all"><h2>${beat ? 'Similar beats' : 'All beats'}</h2><input type="search" placeholder="Name, artist or BPM" aria-label="Search beats"${beat ? ' hidden' : ''}><div class="list"></div><button class="more" hidden>Show more</button></section></div>`;
 const $ = s => root.querySelector(s);
 if (beat) {
   document.title = `${beat.n} | NOЎTAG`;
@@ -70,9 +70,9 @@ if (beat) {
   const buy = () => {
     const el = $('#nt-buy');
     if (beat.c === 'sold') { el.innerHTML = `<p style="margin-top:18px">Sold as an exclusive, this one has an owner now.</p><a class="go" href="${IG}" target="_blank" rel="noopener">Ask for a similar beat</a>`; return }
-    if (beat.u) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
-      el.innerHTML = `<a class="go" data-buy href="https://player.beatstars.com/?storeId=151097&load-shared-cart=CCGT${beat.u}PLAYERMR8191702151097">Buy MP3 lease · $30</a>
-<p class="n">Opens your cart with this beat in it. PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>
+    if (beat.u || beat.m) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
+      el.innerHTML = `<a class="go" data-buy href="${beat.u ? `https://player.beatstars.com/?storeId=151097&load-shared-cart=CCGT${beat.u}PLAYERMR8191702151097` : `https://player.beatstars.com/?storeId=151097&trackId=${beat.i}`}">Buy MP3 lease · $30</a>
+<p class="n">${beat.u ? 'Opens your cart with this beat in it. ' : ''}PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>
 <p class="n">Need WAV, stems${beat.c ? '' : ' or the exclusive'}? <a href="${IG}" target="_blank" rel="noopener">Write to me</a> · <a href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}">Cart did not open?</a></p>`;
       el.onclick = e => { if (e.target.closest('[data-buy]')) ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'cart' }) };
       return;
@@ -94,10 +94,10 @@ if (beat) {
   };
   buy();
 }
-const inp = $('.all input'), list = $('.list'), more = $('.more'); let lim = beat ? 8 : 24;
-const words = beat ? beat.t.toLowerCase().split(/ x |,/).map(s => s.trim()).filter(Boolean) : [];
-const near = b => words.filter(w => b.t.toLowerCase().includes(w)).length;
-const pool = B.filter(b => b !== beat && b.c !== 'sold' && b.pv === 'public'); if (beat) pool.sort((a, b) => near(b) - near(a));
+const inp = $('.all input'), list = $('.list'), more = $('.more'); let lim = 24;
+const out = b => b.c !== 'sold' && (b.pv === 'public' || (b.d && Date.parse(b.d) < Date.now()));   // d = YouTube publish time
+const pool = beat ? (beat.r || []).map(k => B.find(b => b.s === k)).filter(b => b && out(b)).slice(0, 4) : B.filter(out);   // r = same type, made by similar.py
+if (beat && !pool.length) $('.all').hidden = true;
 const draw = () => {
   const s = inp.value.trim().toLowerCase(), r = s ? pool.filter(b => (b.n + ' ' + b.t + ' ' + b.b + ' ' + b.k).toLowerCase().includes(s)) : pool;
   list.innerHTML = r.slice(0, lim).map(b => `<a class="r" href="?b=${encodeURIComponent(b.s)}${muted ? '&mute=1' : ''}"><img loading="lazy" alt="" src="${thumb(b, 'mqdefault')}"><div><b>${esc(b.n)}</b><span>${esc(meta(b))}</span></div><i>$30</i></a>`).join('') || '<p class="g" style="padding:14px 0">Nothing found. Try another name.</p>';
