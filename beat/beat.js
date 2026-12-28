@@ -77,7 +77,7 @@ if (beat) {
       el.onclick = e => { if (e.target.closest('[data-buy]')) ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'cart' }) };
       return;
     }
-    const keys = Object.keys(LIC).filter(k => k !== 'ex' || !beat.c), L = LIC[lic], direct = beat.i && lic !== 'ex';
+    const keys = Object.keys(LIC).filter(k => k !== 'ex' || !beat.c), L = LIC[lic], direct = beat.i && lic !== 'ex' && !(beat.x || []).includes(lic);   // x = licences this beat does not have on BeatStars
     const text = `yo, i want ${beat.n.length > 40 ? '"' + beat.n.slice(0, 60) + '"' : beat.n}${beat.b ? ' (' + beat.b + ' bpm)' : ''}, ${lic === 'ex' ? 'exclusive' : L[0] + ' lease'} $${L[1]}`;
     el.innerHTML = `<div class="lic" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${keys.map(k => `<button data-l="${k}" aria-pressed="${k === lic}" class="${k === lic ? 'on' : ''}">${LIC[k][0]}<b>$${LIC[k][1]}</b></button>`).join('')}</div>
 <p class="what">${beat.c === 'sample' ? 'Contains a sample that is not cleared. You clear it before release.' : L[2]}</p>` + (direct
