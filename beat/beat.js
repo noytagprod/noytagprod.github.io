@@ -73,7 +73,7 @@ if (beat) {
     if (beat.u) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
       el.innerHTML = `<a class="go" data-buy href="https://player.beatstars.com/?storeId=151097&load-shared-cart=CCGT${beat.u}PLAYERMR8191702151097">Buy MP3 lease · $30</a>
 <p class="n">Opens your cart with this beat in it. PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>
-<p class="n">Need WAV, stems${beat.c ? '' : ' or the exclusive'}? <a href="${IG}" target="_blank" rel="noopener">Write to me</a> · <a href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}">Cart is empty?</a></p>`;
+<p class="n">Need WAV, stems${beat.c ? '' : ' or the exclusive'}? <a href="${IG}" target="_blank" rel="noopener">Write to me</a> · <a href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}">Cart did not open?</a></p>`;
       el.onclick = e => { if (e.target.closest('[data-buy]')) ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'cart' }) };
       return;
     }
