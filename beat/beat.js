@@ -61,7 +61,7 @@ const ga = (n, p) => { try { window.gtag && gtag('event', n, p) } catch { } };
 const okYT = () => { try { return JSON.parse(decodeURIComponent(document.cookie.match(/_iub_cs-s?\d+=([^;]*)/)[1])).purposes[3] === true } catch { return false } };
 let lic = 'mp3', asked = false;
 root.innerHTML = `<div class="w"><header><a href="${STORE}" aria-label="NOЎTAG, store"><img src="${base}logo.svg" alt="NOЎTAG"></a><a href="${STORE}#beats">Store</a></header>
-${beat ? `<section class="top"><button class="pic" aria-label="Play ${esc(beat.n)}${okYT() ? '' : ', plays from YouTube, it may set cookies'}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${okYT() ? '' : '<span class="yt">Plays from YouTube, it may set cookies</span>'}<span class="play"></span></button>
+${beat ? `<section class="top"><button class="pic" aria-label="Play ${esc(beat.n)}${okYT() ? '' : ', YouTube video, may set cookies'}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${okYT() ? '' : '<span class="yt">YouTube video, may set cookies</span>'}<span class="play"></span></button>
 <div><h1 class="${show}">${esc(beat.n)}</h1><p class="g meta">${esc(meta(beat))}</p><div id="nt-buy"></div></div></section>` : key ? '<h1 class="long" style="padding-top:20px">This beat is not here any more</h1><p class="g meta">Find it by name or pick another one below.</p>' : ''}
 <section class="all"><h2>${beat ? 'Similar beats' : 'All beats'}</h2><input type="search" placeholder="Name, artist or BPM" aria-label="Search beats"${beat ? ' hidden' : ''}><div class="list"></div><button class="more" hidden>Show more</button></section></div>`;
 const $ = s => root.querySelector(s);
