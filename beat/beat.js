@@ -25,6 +25,7 @@ style.textContent = `
 #nt-beat .pic img,#nt-beat .pic iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 #nt-beat .play{position:absolute;right:14px;bottom:14px;width:60px;height:60px;border-radius:50%;background:#EBEBEB;display:grid;place-items:center}
 #nt-beat .play:after{content:"";border-left:19px solid #0B0A0E;border-block:12px solid transparent;margin-left:5px}
+#nt-beat .yt{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 100px);background:#0B0A0Ed9;color:#EBEBEB;border-radius:8px;padding:5px 9px;font-size:13px;line-height:1.3}
 #nt-beat h1{font-size:clamp(34px,10vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;color:#fff}
 #nt-beat h1.long{font-size:clamp(25px,6.6vw,38px);line-height:1.12}
 #nt-beat h2{font-size:22px;line-height:1.2;font-weight:700;color:#fff}
@@ -56,9 +57,11 @@ const show = beat && beat.n.length > 22 ? 'long' : '';
 const meta = b => [b.b && b.b + ' BPM', b.k, b.t && b.t + ' type'].filter(Boolean).join(' · ');
 const thumb = (b, s) => `https://i.ytimg.com/vi/${b.v}/${s}.jpg`;
 const ga = (n, p) => { try { window.gtag && gtag('event', n, p) } catch { } };
+// 30 Dec 2026: the cookie banner (iubenda) emptied the video of everyone who refused cookies = black window. Now: one line says it is YouTube BEFORE the click, the click = yes for this one video (data-cmp-ab on the iframe). Never drop the line while data-cmp-ab is there
+const okYT = () => { try { return JSON.parse(decodeURIComponent(document.cookie.match(/_iub_cs-s?\d+=([^;]*)/)[1])).purposes[3] === true } catch { return false } };
 let lic = 'mp3', asked = false;
 root.innerHTML = `<div class="w"><header><a href="${STORE}" aria-label="NOЎTAG, store"><img src="${base}logo.svg" alt="NOЎTAG"></a><a href="${STORE}#beats">Store</a></header>
-${beat ? `<section class="top"><button class="pic" aria-label="Play ${esc(beat.n)}"><img alt="" src="${thumb(beat, 'maxresdefault')}"><span class="play"></span></button>
+${beat ? `<section class="top"><button class="pic" aria-label="Play ${esc(beat.n)}${okYT() ? '' : ', plays from YouTube, it may set cookies'}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${okYT() ? '' : '<span class="yt">Plays from YouTube, it may set cookies</span>'}<span class="play"></span></button>
 <div><h1 class="${show}">${esc(beat.n)}</h1><p class="g meta">${esc(meta(beat))}</p><div id="nt-buy"></div></div></section>` : key ? '<h1 class="long" style="padding-top:20px">This beat is not here any more</h1><p class="g meta">Find it by name or pick another one below.</p>' : ''}
 <section class="all"><h2>${beat ? 'Similar beats' : 'All beats'}</h2><input type="search" placeholder="Name, artist or BPM" aria-label="Search beats"${beat ? ' hidden' : ''}><div class="list"></div><button class="more" hidden>Show more</button></section></div>`;
 const $ = s => root.querySelector(s);
@@ -66,7 +69,7 @@ if (beat) {
   document.title = `${beat.n} | NOЎTAG`;
   const pic = $('.pic'), im = pic.querySelector('img'), low = () => { if (!im.dataset.l) { im.dataset.l = 1; im.src = thumb(beat, 'hqdefault') } };
   im.onerror = low; im.onload = () => { if (im.naturalWidth < 200) low() }; if (im.complete && im.naturalWidth < 200) low();
-  pic.onclick = () => { const d = document.createElement('div'); d.className = 'pic'; d.innerHTML = `<iframe title="${esc(beat.n)}" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${beat.v}?autoplay=1&playsinline=1&rel=0${muted ? '&mute=1' : ''}"></iframe>`; pic.replaceWith(d); ga('beat_play', { beat: beat.s }) };
+  pic.onclick = () => { const d = document.createElement('div'); d.className = 'pic'; d.innerHTML = `<iframe data-cmp-ab="1" class="_iub_cs_skip" title="${esc(beat.n)}" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${beat.v}?autoplay=1&playsinline=1&rel=0${muted ? '&mute=1' : ''}"></iframe>`; pic.replaceWith(d); ga('beat_play', { beat: beat.s }) };
   const buy = () => {
     const el = $('#nt-buy');
     if (beat.c === 'sold') { el.innerHTML = `<p style="margin-top:18px">Sold as an exclusive, this one has an owner now.</p><a class="go" href="${IG}" target="_blank" rel="noopener">Ask for a similar beat</a>`; return }
