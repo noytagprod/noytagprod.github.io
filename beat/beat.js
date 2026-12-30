@@ -25,7 +25,7 @@ style.textContent = `
 #nt-beat .pic img,#nt-beat .pic iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 #nt-beat .play{position:absolute;right:14px;bottom:14px;width:60px;height:60px;border-radius:50%;background:#EBEBEB;display:grid;place-items:center}
 #nt-beat .play:after{content:"";border-left:19px solid #0B0A0E;border-block:12px solid transparent;margin-left:5px}
-#nt-beat .yt{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 100px);background:#0B0A0Ed9;color:#EBEBEB;border-radius:8px;padding:5px 9px;font-size:13px;line-height:1.3}
+#nt-beat .yt{position:absolute;right:12px;top:12px;max-width:calc(100% - 24px);background:#0B0A0Ed9;color:#EBEBEB;border-radius:8px;padding:5px 9px;font-size:13px;line-height:1.3}
 #nt-beat h1{font-size:clamp(34px,10vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;color:#fff}
 #nt-beat h1.long{font-size:clamp(25px,6.6vw,38px);line-height:1.12}
 #nt-beat h2{font-size:22px;line-height:1.2;font-weight:700;color:#fff}
