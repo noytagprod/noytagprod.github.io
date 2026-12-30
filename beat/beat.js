@@ -52,7 +52,8 @@ style.textContent = `
 document.head.append(style);
 let B;
 try { B = await (await fetch(base + 'beats.json')).json() } catch { root.innerHTML = `<div class="w"><p style="padding:40px 0">Beats did not load. <a class="g" href="${STORE}">Open the store</a></p></div>`; return }
-const key = (q.get('b') || q.get('v') || '').toLowerCase(), beat = key && B.find(b => b.s === key || b.v.toLowerCase() === key);
+const key = (q.get('b') || q.get('v') || '').toLowerCase(), beat = key && (B.find(b => b.s === key || b.v.toLowerCase() === key) || B.find(b => (b.o || []).includes(key)));   // o = old addresses of the same beat (its first video was deleted)
+if (beat && key !== beat.s && key !== beat.v.toLowerCase()) { q.delete('v'); q.set('b', beat.s); history.replaceState(null, '', '?' + q) }
 const show = beat && beat.n.length > 22 ? 'long' : '';
 const meta = b => [b.b && b.b + ' BPM', b.k, b.t && b.t + ' type'].filter(Boolean).join(' · ');
 const thumb = (b, s) => `https://i.ytimg.com/vi/${b.v}/${s}.jpg`;
