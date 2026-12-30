@@ -59,10 +59,12 @@ const thumb = (b, s) => `https://i.ytimg.com/vi/${b.v}/${s}.jpg`;
 const ga = (n, p) => { try { window.gtag && gtag('event', n, p) } catch { } };
 // 30 Dec 2026: the cookie banner (iubenda) emptied the video of everyone who refused cookies = black window. Now: one line says it is YouTube BEFORE the click, the click = yes for this one video (data-cmp-ab on the iframe). Never drop the line while data-cmp-ab is there
 const okYT = () => { try { return JSON.parse(decodeURIComponent(document.cookie.match(/_iub_cs-s?\d+=([^;]*)/)[1])).purposes[3] === true } catch { return false } };
+const ext = beat && beat.e === 0;   // e:0 = YouTube forbids this video on other sites (embeddable off): the picture opens YouTube instead of a dead window
+const note = ext ? 'Opens on YouTube' : okYT() ? '' : 'YouTube video, may set cookies';
 let lic = 'mp3', asked = false;
 const FACTS = false;   // 30 Dec 2026: lines «what you get for $30», WAV / stems prices, 2+1. New public text: true only after his ok
 root.innerHTML = `<div class="w"><header><a href="${STORE}" aria-label="NOЎTAG, store"><img src="${base}logo.svg" alt="NOЎTAG"></a><a href="${STORE}#beats">Store</a></header>
-${beat ? `<section class="top"><a class="pic" role="button" href="#play" aria-label="Play ${esc(beat.n)}${okYT() ? '' : ', YouTube video, may set cookies'}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${okYT() ? '' : '<span class="yt">YouTube video, may set cookies</span>'}<span class="play"></span></a>
+${beat ? `<section class="top"><a class="pic" ${ext ? `href="https://www.youtube.com/watch?v=${beat.v}" target="_blank" rel="noopener"` : 'role="button" href="#play"'} aria-label="Play ${esc(beat.n)}${note ? ', ' + note : ''}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${note ? `<span class="yt">${note}</span>` : ''}<span class="play"></span></a>
 <div><h1 class="${show}">${esc(beat.n)}</h1><p class="g meta">${esc(meta(beat))}</p><div id="nt-buy"></div></div></section>` : key ? '<h1 class="long" style="padding-top:20px">This beat is not here any more</h1><p class="g meta">Find it by name or pick another one below.</p>' : ''}
 <section class="all"><h2>${beat ? 'Similar beats' : 'All beats'}</h2><input type="search" placeholder="Name, artist or BPM" aria-label="Search beats"${beat ? ' hidden' : ''}><div class="list"></div><button class="more" hidden>Show more</button></section></div>`;
 const $ = s => root.querySelector(s);
@@ -70,7 +72,7 @@ if (beat) {
   document.title = `${beat.n} | NOЎTAG`;
   const pic = $('.pic'), im = pic.querySelector('img'), low = () => { if (!im.dataset.l) { im.dataset.l = 1; im.src = thumb(beat, 'hqdefault') } };
   im.onerror = low; im.onload = () => { if (im.naturalWidth < 200) low() }; if (im.complete && im.naturalWidth < 200) low();
-  pic.onclick = e => { e.preventDefault(); const d = document.createElement('div'); d.className = 'pic'; d.innerHTML = `<iframe data-cmp-ab="1" class="_iub_cs_skip" title="${esc(beat.n)}" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${beat.v}?autoplay=1&playsinline=1&rel=0${muted ? '&mute=1' : ''}"></iframe>`; pic.replaceWith(d); ga('beat_play', { beat: beat.s }) };
+  pic.onclick = e => { if (ext) { ga('beat_play', { beat: beat.s }); return } e.preventDefault(); const d = document.createElement('div'); d.className = 'pic'; d.innerHTML = `<iframe data-cmp-ab="1" class="_iub_cs_skip" title="${esc(beat.n)}" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${beat.v}?autoplay=1&playsinline=1&rel=0${muted ? '&mute=1' : ''}"></iframe>`; pic.replaceWith(d); ga('beat_play', { beat: beat.s }) };
   const buy = () => {
     const el = $('#nt-buy');
     if (beat.c === 'sold') { el.innerHTML = `<p style="margin-top:18px">Sold as an exclusive, this one has an owner now.</p><a class="go" href="${IG}" target="_blank" rel="noopener">Ask for a similar beat</a>`; return }
