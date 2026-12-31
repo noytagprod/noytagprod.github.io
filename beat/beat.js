@@ -3,11 +3,7 @@
 const base = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
 const root = document.getElementById('nt-beat'); if (!root) return;
 const STORE = 'https://noytagprod.store/', IG = 'https://ig.me/m/noytag.prod', TG = 'https://t.me/Noytag_prod';
-const LIC = {
-  mp3: ['MP3', 30, 'MP3 file. Release it on all platforms, up to 100,000 streams and 100,000 video views.'],
-  wav: ['WAV', 40, 'WAV file, best for uploading your song. No limit on streams.'],
-  stems: ['Stems', 60, 'Drums, bass and melodies as separate tracks, plus the WAV.'],
-  ex: ['Exclusive', 180, 'Stems and WAV. The beat leaves the store and is only yours.'] };
+// 31 Dec 2026, he: «только MP3 оставить, всё, пока что». WAV, stems and the exclusive are not offered on the page; the buyer asks later himself
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const q = new URLSearchParams(location.search), muted = q.get('mute') === '1';
 const style = document.createElement('style');
@@ -30,10 +26,6 @@ style.textContent = `
 #nt-beat h1.long{font-size:clamp(25px,6.6vw,38px);line-height:1.12}
 #nt-beat h2{font-size:22px;line-height:1.2;font-weight:700;color:#fff}
 #nt-beat .g{color:var(--g)}#nt-beat .meta{margin-top:8px}
-#nt-beat .lic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 10px}
-#nt-beat .lic button{border:1px solid #ffffff2b;border-radius:12px;min-height:66px;text-align:center;font-size:14px;padding:8px 2px}
-#nt-beat .lic b{display:block;font-size:20px;color:#fff}#nt-beat .lic .on{background:#1D0F29;border-color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}
-#nt-beat .what{min-height:47px;color:var(--g)}
 #nt-beat .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:12px;background:var(--v);color:#fff;font-weight:700;font-size:19px;margin-top:12px;padding:0 14px;text-align:center}
 #nt-beat .go:hover{background:#7443e4}#nt-beat .go:active{transform:scale(.985)}
 #nt-beat .n{font-size:14.5px;color:var(--g);margin-top:10px}#nt-beat .n a{color:#B69CFF;text-decoration:underline;text-underline-offset:3px}
@@ -62,8 +54,7 @@ const ga = (n, p) => { try { window.gtag && gtag('event', n, p) } catch { } };
 const okYT = () => { try { return JSON.parse(decodeURIComponent(document.cookie.match(/_iub_cs-s?\d+=([^;]*)/)[1])).purposes[3] === true } catch { return false } };
 const ext = beat && beat.e === 0;   // e:0 = YouTube forbids this video on other sites (embeddable off): the picture opens YouTube instead of a dead window
 const note = ext ? 'Opens on YouTube' : okYT() ? '' : 'YouTube video, may set cookies';
-let lic = 'mp3', asked = false;
-const FACTS = false;   // 30 Dec 2026: lines «what you get for $30», WAV / stems prices, 2+1. New public text: true only after his ok
+let asked = false;
 root.innerHTML = `<div class="w"><header><a href="${STORE}" aria-label="NOЎTAG, store"><img src="${base}logo.svg" alt="NOЎTAG"></a><a href="${STORE}#beats">Store</a></header>
 ${beat ? `<section class="top"><a class="pic" ${ext ? `href="https://www.youtube.com/watch?v=${beat.v}" target="_blank" rel="noopener"` : 'role="button" href="#play"'} aria-label="Play ${esc(beat.n)}${note ? ', ' + note : ''}"><img alt="" src="${thumb(beat, 'maxresdefault')}">${note ? `<span class="yt">${note}</span>` : ''}<span class="play"></span></a>
 <div><h1 class="${show}">${esc(beat.n)}</h1><p class="g meta">${esc(meta(beat))}</p><div id="nt-buy"></div></div></section>` : key ? '<h1 class="long" style="padding-top:20px">This beat is not here any more</h1><p class="g meta">Find it by name or pick another one below.</p>' : ''}
@@ -77,27 +68,20 @@ if (beat) {
   const buy = () => {
     const el = $('#nt-buy');
     if (beat.c === 'sold') { el.innerHTML = `<p style="margin-top:18px">Sold as an exclusive, this one has an owner now.</p><a class="go" href="${IG}" target="_blank" rel="noopener">Ask for a similar beat</a>`; return }
-    if (beat.u || beat.m) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
+    if (beat.u || beat.m || beat.i && !(beat.x || []).includes('mp3')) {   // one tap: BeatStars share-cart link, the mp3 lease of this beat is already in the cart, no marketplace fee
       el.innerHTML = `<a class="go" data-buy href="${beat.u ? `https://player.beatstars.com/?storeId=151097&load-shared-cart=CCGT${beat.u}PLAYERMR8191702151097` : `https://player.beatstars.com/?storeId=151097&trackId=${beat.i}`}">Buy MP3 lease · $30</a>
-<p class="n">${beat.u ? 'Opens your cart with this beat in it. ' : ''}PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>
-${FACTS ? `<p class="n">You get the MP3 and the license: up to 100,000 streams, 10 years.</p>
-<p class="n">Buy 2, get 1 free: <a href="${STORE}#beats">pick them in the store</a></p>
-<p class="n">WAV $40, stems $60${beat.c ? '' : ', exclusive $180'}: <a href="${IG}" target="_blank" rel="noopener">write to me</a></p>` : `<p class="n">Need WAV, stems${beat.c ? '' : ' or the exclusive'}? <a href="${IG}" target="_blank" rel="noopener">Write to me</a></p>`}`;
+<p class="n">${beat.u ? 'Opens your cart with this beat in it. ' : ''}PayPal or card.${beat.c === 'sample' ? ' Contains a sample that is not cleared, you clear it before release.' : ''}</p>`;
       el.onclick = e => { if (e.target.closest('[data-buy]')) ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'cart' }) };
       return;
     }
-    const keys = Object.keys(LIC).filter(k => k !== 'ex' || !beat.c), L = LIC[lic], direct = beat.i && lic !== 'ex' && !(beat.x || []).includes(lic);   // x = licences this beat does not have on BeatStars
-    const text = `yo, i want ${beat.n.length > 40 ? '"' + beat.n.slice(0, 60) + '"' : beat.n}${beat.b ? ' (' + beat.b + ' bpm)' : ''}, ${lic === 'ex' ? 'exclusive' : L[0] + ' lease'} $${L[1]}`;
-    el.innerHTML = `<div class="lic" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${keys.map(k => `<button data-l="${k}" aria-pressed="${k === lic}" class="${k === lic ? 'on' : ''}">${LIC[k][0]}<b>$${LIC[k][1]}</b></button>`).join('')}</div>
-<p class="what">${beat.c === 'sample' ? 'Contains a sample that is not cleared. You clear it before release.' : L[2]}</p>` + (direct
-      ? `<a class="go" data-buy href="https://player.beatstars.com/?storeId=151097&trackId=${beat.i}" target="_blank" rel="noopener">Buy ${L[0]} · $${L[1]}</a><p class="n">Card or PayPal on BeatStars. Pick ${L[0]} there. Questions? <a href="${IG}" target="_blank" rel="noopener">Write to me</a></p>`
-      : asked ? `<div class="ask"><b>Send me this message</b><p class="g">I reply with a payment link, then you get the files.</p><p class="msg">${esc(text)}</p><a class="go" href="${IG}" data-ig>Copy and open Instagram</a><a class="go two" href="${TG}" data-tg>Copy and open Telegram</a></div>`
-      : `<a class="go" role="button" href="#get-${lic}" data-ask>${lic === 'ex' ? 'Ask for the exclusive' : 'Get ' + L[0]} · $${L[1]}</a><p class="n">You message me, I send the payment link and the files.</p>`);
+    // not on BeatStars yet: one licence, one button, a ready message. Every such beat goes to BeatStars (docs/BEATSTARS_STATE.md), then the button above works
+    const text = `yo, i want ${beat.n.length > 40 ? '"' + beat.n.slice(0, 60) + '"' : beat.n}${beat.b ? ' (' + beat.b + ' bpm)' : ''}, MP3 lease $30`;
+    el.innerHTML = (beat.c === 'sample' ? '<p class="n">Contains a sample that is not cleared. You clear it before release.</p>' : '') + (asked
+      ? `<div class="ask"><b>Send me this message</b><p class="g">I reply with a payment link, then you get the MP3.</p><p class="msg">${esc(text)}</p><a class="go" href="${IG}" data-ig>Copy and open Instagram</a><a class="go two" href="${TG}" data-tg>Copy and open Telegram</a></div>`
+      : `<a class="go" role="button" href="#get-mp3" data-ask>Get MP3 · $30</a><p class="n">You message me, I send the payment link and the file.</p>`);
     el.onclick = e => {
       const t = e.target.closest('button,a'); if (!t) return; const D = t.dataset; if ('ask' in D || 'ig' in D || 'tg' in D) e.preventDefault();
-      if (D.l) { lic = D.l; buy(); el.querySelector(`[data-l=${lic}]`).focus({ preventScroll: true }) }
-      else if ('buy' in D) ga('beat_buy', { beat: beat.s, license: lic, way: 'beatstars' });
-      else if ('ask' in D) { asked = true; buy(); el.querySelector('.ask').scrollIntoView({ block: 'start', behavior: 'smooth' }); ga('beat_buy', { beat: beat.s, license: lic, way: 'message' }) }
+      if ('ask' in D) { asked = true; buy(); el.querySelector('.ask').scrollIntoView({ block: 'start', behavior: 'smooth' }); ga('beat_buy', { beat: beat.s, license: 'mp3', way: 'message' }) }
       else if ('ig' in D || 'tg' in D) { try { navigator.clipboard.writeText(text).catch(() => { }) } catch { } window.open('ig' in D ? IG : TG, '_blank', 'noopener') }
     };
   };
@@ -106,7 +90,7 @@ ${FACTS ? `<p class="n">You get the MP3 and the license: up to 100,000 streams, 
 root.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('a[role=button]')) { e.preventDefault(); e.target.click() } });
 const inp = $('.all input'), list = $('.list'), more = $('.more'); let lim = 24;
 const out = b => b.c !== 'sold' && (b.pv === 'public' || (b.d && Date.parse(b.d) < Date.now()));   // d = YouTube publish time
-const pool = beat ? (beat.r || []).map(k => B.find(b => b.s === k)).filter(b => b && out(b)).slice(0, 4) : B.filter(out);   // r = same type, made by similar.py
+const pool = beat ? (beat.r || []).map(k => B.find(b => b.s === k)).filter(b => b && out(b)).slice(0, 4) : B.filter(out).sort((a, b) => !!b.u - !!a.u);   // r = same type, made by similar.py
 if (beat && !pool.length) $('.all').hidden = true;
 const draw = () => {
   const s = inp.value.trim().toLowerCase(), r = s ? pool.filter(b => (b.n + ' ' + b.t + ' ' + b.b + ' ' + b.k).toLowerCase().includes(s)) : pool;
