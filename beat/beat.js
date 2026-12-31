@@ -58,6 +58,9 @@ ${beat ? `<section class="top"><a class="pic" ${ext ? `href="https://www.youtube
 const $ = s => root.querySelector(s);
 if (beat) {
   document.title = `${beat.n} | NOЎTAG`;
+  // a long name gets smaller instead of losing its last letter to a second line (SKVIRTOSLA / V, 31 Dec 2026)
+  const h = $('.top h1'), fit = () => { h.parentNode.style.minWidth = 0; h.style.fontSize = ''; h.style.overflowWrap = 'normal'; let f = parseFloat(getComputedStyle(h).fontSize); while (h.scrollWidth > h.clientWidth && f > 18) h.style.fontSize = --f + 'px'; h.style.overflowWrap = '' };
+  fit(); document.fonts && document.fonts.ready.then(fit); addEventListener('resize', fit);
   const pic = $('.pic'), im = pic.querySelector('img'), low = () => { if (!im.dataset.l) { im.dataset.l = 1; im.src = thumb(beat, 'hqdefault') } };
   im.onerror = low; im.onload = () => { if (im.naturalWidth < 200) low() }; if (im.complete && im.naturalWidth < 200) low();
   pic.onclick = e => { if (ext) { ga('beat_play', { beat: beat.s }); return } e.preventDefault(); const d = document.createElement('div'); d.className = 'pic'; d.innerHTML = `<iframe data-cmp-ab="1" class="_iub_cs_skip" title="${esc(beat.n)}" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${beat.v}?autoplay=1&playsinline=1&rel=0${muted ? '&mute=1' : ''}"></iframe>`; pic.replaceWith(d); ga('beat_play', { beat: beat.s }) };
